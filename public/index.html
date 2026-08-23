@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEWS — Your World, Right Now</title>
+  <meta name="description" content="NEWS — A curated, real-time news portal covering India and the world. Breaking news, opinion, sports, science, and culture." />
+  <meta name="keywords" content="news, India, breaking news, politics, sports, science, entertainment, opinion" />
+  <meta property="og:title" content="NEWS — Your World, Right Now" />
+  <meta property="og:description" content="Breaking news, opinion, sports, science, and culture — all in one place." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ───── NAVBAR ───── -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="/" class="logo" id="logo-link">
+        <span class="logo-text">NEWS</span>
+        <span class="logo-dot"></span>
+      </a>
+
+      <nav class="cat-nav" id="cat-nav" role="navigation" aria-label="Category navigation">
+        <button class="cat-btn active" data-cat="all" id="cat-all">All</button>
+        <button class="cat-btn" data-cat="national" id="cat-national">National</button>
+        <button class="cat-btn" data-cat="international" id="cat-international">International</button>
+        <button class="cat-btn" data-cat="cities" id="cat-cities">Cities</button>
+        <button class="cat-btn" data-cat="sport" id="cat-sport">Sports</button>
+        <button class="cat-btn" data-cat="entertainment" id="cat-entertainment">Entertainment</button>
+        <button class="cat-btn" data-cat="opinion" id="cat-opinion">Opinion</button>
+        <button class="cat-btn" data-cat="sci-tech" id="cat-sci-tech">Science</button>
+        <button class="cat-btn" data-cat="education" id="cat-education">Education</button>
+        <button class="cat-btn" data-cat="food" id="cat-food">Food</button>
+        <button class="cat-btn" data-cat="business" id="cat-business">Business</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-wrap" id="search-wrap">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search articles…"
+            aria-label="Search articles"
+            autocomplete="off"
+          />
+          <button class="search-toggle" id="search-toggle" aria-label="Toggle search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+        </div>
+        <div class="live-badge">
+          <span class="live-dot"></span>LIVE
+        </div>
+      </div>
+    </div>
+    <!-- Ticker -->
+    <div class="ticker-bar" id="ticker-bar">
+      <span class="ticker-label">BREAKING</span>
+      <div class="ticker-track" id="ticker-track">
+        <span class="ticker-inner" id="ticker-inner">Loading latest headlines…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ───── MAIN ───── -->
+  <main class="main-content" id="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero-section" aria-label="Featured articles">
+      <div class="hero-grid" id="hero-grid">
+        <!-- Populated by JS -->
+        <div class="hero-skeleton hero-main"></div>
+        <div class="hero-skeleton hero-side1"></div>
+        <div class="hero-skeleton hero-side2"></div>
+      </div>
+    </section>
+
+    <!-- Section header -->
+    <div class="section-header" id="section-header">
+      <h2 class="section-title" id="section-title">Latest Stories</h2>
+      <div class="article-count" id="article-count"></div>
+      <div class="view-toggle">
+        <button class="view-btn active" id="view-grid" aria-label="Grid view" title="Grid view">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="view-btn" id="view-list" aria-label="List view" title="List view">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Article Grid -->
+    <section class="articles-section" id="articles-section" aria-label="News articles">
+      <div class="articles-grid" id="articles-grid">
+        <!-- Populated by JS -->
+      </div>
+      <div class="no-results hidden" id="no-results">
+        <div class="no-results-icon">🔍</div>
+        <h3>No articles found</h3>
+        <p>Try a different search term or category.</p>
+      </div>
+    </section>
+
+    <!-- Load More -->
+    <div class="load-more-wrap" id="load-more-wrap">
+      <button class="load-more-btn hidden" id="load-more-btn">Load More Stories</button>
+    </div>
+
+  </main>
+
+  <!-- ───── FOOTER ───── -->
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">NEWS</span><span class="logo-dot"></span>
+        <p class="footer-tagline">Your World, Right Now.</p>
+      </div>
+      <div class="footer-meta">
+        <p>Powered by <a href="https://www.thehindu.com" target="_blank" rel="noopener">The Hindu</a></p>
+        <p class="footer-copy">&copy; <span id="footer-year"></span> NEWS. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ───── ARTICLE MODAL ───── -->
+  <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" id="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-img-wrap" id="modal-img-wrap"></div>
+      <div class="modal-body">
+        <span class="modal-category" id="modal-category"></span>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-author" id="modal-author"></p>
+        <a class="modal-cta" id="modal-cta" target="_blank" rel="noopener">Read Full Article →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
