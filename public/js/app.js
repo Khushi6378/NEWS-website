@@ -45,9 +45,16 @@
     return { key: 'general', label: 'News', emoji: '📰' };
   }
 
+  function optimizeImageUrl(url) {
+    if (!url) return '';
+    // Upgrade The Hindu / THGIM low-res thumbnail CDN URLs to crisp high-res images (FREE_960)
+    return url.replace(/\/alternates\/(SQUARE_\d+|FREE_\d+|LANDSCAPE_\d+)\//i, '/alternates/FREE_960/');
+  }
+
   function enrichArticle(art) {
     const cat = detectCategory(art.articleUrl);
-    return { ...art, _cat: cat };
+    const image = optimizeImageUrl(art.image);
+    return { ...art, image, _cat: cat };
   }
 
   // ── DOM refs ───────────────────────────────────────────

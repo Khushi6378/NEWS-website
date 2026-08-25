@@ -53,6 +53,10 @@ function parseCSV(text) {
     });
     // Only include rows that have at least a title and articleUrl
     if (obj.title && obj.articleUrl) {
+      if (obj.image) {
+        // Upgrade low-res CDN thumbnails (e.g. SQUARE_80) to high-res images (FREE_960)
+        obj.image = obj.image.replace(/\/alternates\/(SQUARE_\d+|FREE_\d+|LANDSCAPE_\d+)\//i, '/alternates/FREE_960/');
+      }
       rows.push(obj);
     }
   }
